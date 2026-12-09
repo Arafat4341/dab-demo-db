@@ -1,0 +1,49 @@
+# This is a Declarative Automation Bundle definition for dab_demo_db.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: dab_demo_db
+  uuid: 87fb0c68-90f2-435c-a899-7b39202ddd1a
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/stage/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-52d37b7a-ae37.cloud.databricks.com
+    variables:
+      catalog: mdyasinarafatyen2_1_dev
+      schema: default
+
+  stage:
+    mode: production
+    workspace:
+      host: https://dbc-52d37b7a-ae37.cloud.databricks.com
+      root_path: /Workspace/Users/mdyasinarafatyen2@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: mdyasinarafatyen2_2_stage
+      schema: default
+    permissions:
+      - user_name: mdyasinarafatyen2@gmail.com
+        level: CAN_MANAGE
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-52d37b7a-ae37.cloud.databricks.com
+      root_path: /Workspace/Users/mdyasinarafatyen2@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: mdyasinarafatyen2_3_prod
+      schema: default
+    permissions:
+      - user_name: mdyasinarafatyen2@gmail.com
+        level: CAN_MANAGE
