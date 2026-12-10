@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    health_bronze_silver_job:
+      name: health_bronze_silver_job
+
+      tasks:
+        - task_key: create_bronze_table
+          notebook_task:
+            notebook_path: ../src/create_bronze_table.ipynb
+            source: WORKSPACE
+
+        - task_key: create_silver_table
+          depends_on:
+            - task_key: create_bronze_table
+          notebook_task:
+            notebook_path: ../src/create_silver_table.ipynb
+            source: WORKSPACE
+
+      parameters:
+        - name: display_target
+          default: development
+        - name: catalog_name
+          default: mdyasinarafatyen2_1_dev
